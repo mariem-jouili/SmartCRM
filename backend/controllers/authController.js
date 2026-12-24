@@ -157,8 +157,28 @@ const login = async (req, res) => {
         });
     }
 };
+// Get authenticated user
+const getMe = (req, res) => {
+    res.status(200).json({
+        user: {
+            id: req.user._id,
+            name: req.user.name,
+            email: req.user.email,
+            role: req.user.role
+        }
+    });
+};
+
+// Admin access
+const getAdmin = (req, res) => {
+    res.status(200).json({
+        message: "Admin access granted"
+    });
+};
 
 module.exports = {
     register,
-    login
+    login,
+    getMe,
+    getAdmin
 };

@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/db");
-
+const authRoutes = require("./routes/authRoutes");
 // Models
 require("./models/User");
 require("./models/Profile");
@@ -14,7 +14,9 @@ const app = express();
 
 // Middlewares
 app.use(cors());
+// API routes
 app.use(express.json());
+app.use("/api/auth", authRoutes);
 
 // Test route
 app.get("/", (req, res) => {

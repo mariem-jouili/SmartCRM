@@ -1,86 +1,43 @@
-
 import { NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
-import {
-    LayoutDashboard,
-    Users,
-    BriefcaseBusiness,
-    MessageSquare,
-    UserCircle,
-    ShieldCheck,
-} from "lucide-react";
+import { LayoutDashboard, Users, BriefcaseBusiness, MessageSquare, UserCircle, ShieldCheck, X } from "lucide-react";
 
-function Sidebar() {
-    const user = useSelector((state) => state.auth.user);
+const workspace = [
+    ["Dashboard", "/dashboard", LayoutDashboard],
+    ["Clients", "/clients", Users],
+    ["Opportunities", "/opportunities", BriefcaseBusiness],
+    ["Interactions", "/interactions", MessageSquare],
+];
 
-    const menuItems = [
-        {
-            label: "Dashboard",
-            path: "/dashboard",
-            icon: LayoutDashboard,
-        },
-        {
-            label: "Clients",
-            path: "/clients",
-            icon: Users,
-        },
-        {
-            label: "Opportunities",
-            path: "/opportunities",
-            icon: BriefcaseBusiness,
-        },
-        {
-            label: "Interactions",
-            path: "/interactions",
-            icon: MessageSquare,
-        },
-        {
-            label: "My Profile",
-            path: "/profile",
-            icon: UserCircle,
-        },
-    ];
-
-    if (user?.role === "admin") {
-        menuItems.push({
-            label: "Users",
-            path: "/users",
-            icon: ShieldCheck,
-        });
-    }
-
+function NavigationGroup({ title, links, close }) {
     return (
-        <aside className="w-64 shrink-0 bg-slate-900 text-white min-h-screen">
-
-            <div className="flex items-center gap-3 p-6 border-b border-slate-700">
-                <Users className="w-8 h-8 text-blue-400" />
-
-                <h1 className="text-2xl font-bold">
-                    SmartCRM
-                </h1>
-            </div>
-
-            <nav className="p-4 space-y-2">
-                {menuItems.map((item) => (
-                    <NavLink
-                        key={item.path}
-                        to={item.path}
-                        className={({ isActive }) =>
-                            `flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
-                                isActive
-                                    ? "bg-blue-600 text-white"
-                                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                            }`
-                        }
-                    >
-                        <item.icon className="w-5 h-5" />
-                        <span>{item.label}</span>
-                    </NavLink>
-                ))}
-            </nav>
-
-        </aside>
+        <nav aria-label={title} className="space-y-1 px-4 pt-7">
+            <p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-[0.15em] text-slate-400">{title}</p>
+            {links.map(([label, path, Icon]) => (
+                <NavLink key={path} to={path} onClick={close}
+                         className={({ isActive }) => "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-colors " +
+                             (isActive ? "bg-blue-600 text-white shadow-sm" : "text-slate-300 hover:bg-slate-800 hover:text-white")}>
+                    <Icon size={19} />{label}
+                </NavLink>
+            ))}
+        </nav>
     );
 }
 
-export default Sidebar;
+export default function Sidebar({ close }) {
+    const admin = useSelector(state => state.auth.user?.role === "admin");
+    const account = [["My Profile", "/profile", UserCircle]];
+    if (admin) account.push(["Users", "/users", ShieldCheck]);
+
+    return (
+        <div className="h-full overflow-y-auto bg-slate-900 pb-6 text-white">
+            <div className="flex h-18 items-center gap-3 border-b border-white/10 px-6">
+                <span className="rounded-xl bg-blue-600 p-2"><Users size={21} /></span>
+                <span className="text-xl font-bold tracking-tight">SmartCRM</span>
+                {close && <button onClick={close} aria-label="Close menu" className="ml-auto p-2"><X size={20} /></button>}
+            </div>
+            <NavigationGroup title="Workspace" links={workspace} close={close} />
+            <NavigationGroup title="Account" links={account} close={close} />
+        </div>
+    );
+}

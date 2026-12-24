@@ -198,7 +198,7 @@ export default function Users() {
                 <>
                     <div className="flex flex-wrap justify-between gap-3">
                         <label className="relative w-full max-w-md">
-                            <Search size={17} className="absolute left-3 top-2.5 text-gray-400" />
+                            <Search size={17} className="absolute left-3 top-3 text-gray-500" />
                             <input className={input + " pl-10"} type="search" aria-label="Search users"
                                    placeholder="Search by name or email" value={query} onChange={e => setQuery(e.target.value)} />
                         </label>
@@ -207,7 +207,7 @@ export default function Users() {
                             {Object.entries(roles).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
                         </select>
                     </div>
-                    <DataTable columns={columns} data={visible} emptyMessage={users.length ? "No matching users." : "No users yet."} />
+                    <DataTable key={JSON.stringify([visible[0]?._id, query, role])} columns={columns} data={visible} emptyMessage={users.length ? "No matching users." : "No users yet."} />
                 </>
             )}
             {dialog && <UserDialog {...dialog} close={() => setDialog(null)} saved={saved} />}

@@ -246,7 +246,7 @@ function InteractionList({ canManage }) {
             </div>
             <div className="flex flex-wrap justify-between gap-3">
                 <label className="relative w-full max-w-md">
-                    <Search size={17} className="absolute left-3 top-2.5 text-gray-400" />
+                    <Search size={17} className="absolute left-3 top-3 text-gray-500" />
                     <input className={input + " pl-10"} type="search" aria-label="Search interactions"
                            placeholder="Search by description, client, company or agent"
                            value={query} onChange={event => setQuery(event.target.value)} />
@@ -257,7 +257,7 @@ function InteractionList({ canManage }) {
                     {typeOptions}
                 </select>
             </div>
-            <DataTable columns={tableColumns} data={visible}
+            <DataTable key={JSON.stringify([visible[0]?._id, query, type])} columns={tableColumns} data={visible}
                        emptyMessage={rows.length ? "No matching interactions." : "No interactions yet."} />
             {dialog && <InteractionDialog {...dialog} close={() => setDialog(null)} saved={saved} />}
         </section>

@@ -89,7 +89,7 @@ const updateMyProfile = async (req, res) => {
             { user: req.user._id },
             { $set: updates },
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true
             }
         ).populate("user", "name email role");

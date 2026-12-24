@@ -111,7 +111,7 @@ const updateClient = async (req, res) => {
             req.params.id,
             { $set: updates },
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true
             }
         ).populate("salesAgents", "name email role");
@@ -214,7 +214,7 @@ const assignSalesAgents = async (req, res) => {
             req.params.id,
             { $set: { salesAgents: uniqueIds } },
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true
             }
         ).populate("salesAgents", "name email role");

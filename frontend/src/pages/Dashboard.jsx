@@ -1,10 +1,11 @@
-﻿import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import {
     ArrowUpRight, BriefcaseBusiness, Mail, MessageSquare, Phone,
     RefreshCw, StickyNote, Trophy, Users,
 } from "lucide-react";
+import ActivityCharts from "../components/ActivityCharts";
 import Alert from "../components/Alert";
 import clientService from "../services/clientService";
 import interactionService from "../services/interactionService";
@@ -23,7 +24,7 @@ const panel = "min-w-0 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
 
 function Metric({ to, icon: Icon, color, title, value, detail }) {
     return (
-        <Link to={to} className={panel + " group hover:border-blue-300"}>
+        <Link to={to} className={panel + " metric group hover:border-blue-300"}>
             <div className="flex items-center gap-2 text-sm font-medium text-gray-600">
                 <span className={`rounded-lg p-2 ${color}`}><Icon size={18} /></span>
                 {title}
@@ -54,14 +55,14 @@ function Overview({ data, admin }) {
 
     return (
         <>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 min-[520px]:grid-cols-2 xl:grid-cols-4">
                 <Metric to="/clients" icon={Users} color="bg-blue-50 text-blue-700" title="Clients"
                         value={clients.length} detail={admin
                             ? clients.filter(client => !client.salesAgents?.length).length + " unassigned"
                             : "Assigned to you"} />
                 <Metric to="/opportunities" icon={BriefcaseBusiness} color="bg-indigo-50 text-indigo-700"
                         title="Open pipeline" value={amount.format(stats.openValue)}
-                        detail={stats.openCount + " open opportunities"} />
+                        detail={stats.openCount === 1 ? "1 open opportunity" : stats.openCount + " open opportunities"} />
                 <Metric to="/opportunities" icon={Trophy} color="bg-emerald-50 text-emerald-700"
                         title="Won value" value={amount.format(stats.wonValue)}
                         detail={stats.winRate === null ? "No closed opportunities" :
@@ -70,10 +71,12 @@ function Overview({ data, admin }) {
                         title="Interactions" value={interactions.length} detail="All recorded activity" />
             </div>
 
+            <ActivityCharts interactions={interactions} updated={updated} />
+
             <div className="grid gap-5 xl:grid-cols-2">
                 <section className={panel}>
                     <Heading to="/opportunities">Opportunities by stage</Heading>
-                    <p className="mb-5 text-sm text-gray-500">{opportunities.length} total opportunities</p>
+                    <p className="mb-5 text-sm text-gray-500">{opportunities.length === 1 ? "1 opportunity" : opportunities.length + " opportunities"}</p>
                     <dl className="space-y-5">
                         {Object.entries(stats.stages).map(([stage, count]) => (
                             <div key={stage} className="flex items-center gap-3 text-sm">
@@ -126,7 +129,7 @@ function Overview({ data, admin }) {
                                     <p className="font-semibold"><span className="capitalize">{item.type}</span> · {item.client?.name}</p>
                                     <p className="truncate text-gray-600" title={item.description}>{item.description}</p>
                                 </div>
-                                <div className="text-right text-xs text-gray-500">
+                                <div className="max-w-[42%] break-words text-right text-xs text-gray-500">
                                     {admin && <p className="font-medium text-gray-700">{item.user?.name}</p>}
                                     {item.date && <time dateTime={item.date}>{time.format(new Date(item.date))}</time>}
                                 </div>

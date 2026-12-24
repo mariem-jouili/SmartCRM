@@ -170,7 +170,7 @@ const updateInteraction = async (req, res) => {
         const interaction = await Interaction.findOneAndUpdate(
             { _id: id, ...filter },
             updates,
-            { new: true, runValidators: true }
+            { returnDocument: "after", runValidators: true }
         )
             .populate("client", "name email company")
             .populate("user", "name email role");

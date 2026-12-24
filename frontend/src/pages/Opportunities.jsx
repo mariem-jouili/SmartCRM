@@ -237,7 +237,7 @@ function OpportunityList({ canManage }) {
             </div>
             <div className="flex flex-wrap justify-between gap-3">
                 <label className="relative w-full max-w-md">
-                    <Search size={17} className="absolute left-3 top-2.5 text-gray-400" />
+                    <Search size={17} className="absolute left-3 top-3 text-gray-500" />
                     <input className={input + " pl-10"} type="search" aria-label="Search opportunities"
                            placeholder="Search by title, client, company or agent"
                            value={query} onChange={event => setQuery(event.target.value)} />
@@ -248,7 +248,7 @@ function OpportunityList({ canManage }) {
                     {stageOptions}
                 </select>
             </div>
-            <DataTable columns={tableColumns} data={visible}
+            <DataTable key={JSON.stringify([visible[0]?._id, query, stage])} columns={tableColumns} data={visible}
                        emptyMessage={rows.length ? "No matching opportunities." : "No opportunities yet."} />
             {dialog && <OpportunityDialog {...dialog} close={() => setDialog(null)} saved={saved} />}
         </section>

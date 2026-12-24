@@ -31,8 +31,8 @@ function Login() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
-            <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 p-4">
+            <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
 
                 <div className="mb-6 text-center">
                     <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
@@ -53,7 +53,7 @@ function Login() {
                 </div>
 
                 {error && (
-                    <div className="mb-4 rounded-lg bg-red-100 p-3 text-sm text-red-700">
+                    <div role="alert" className="mb-4 rounded-lg bg-red-100 p-3 text-sm text-red-700">
                         {error}
                     </div>
                 )}

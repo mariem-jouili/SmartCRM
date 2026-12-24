@@ -16,10 +16,10 @@ function LogoutButton() {
         <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 font-medium text-white hover:bg-red-700"
+            aria-label="Logout" title="Logout" className="flex items-center gap-2 rounded-lg p-2.5 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-700"
         >
             <LogOut size={18} />
-            Logout
+            <span className="hidden md:inline">Logout</span>
         </button>
     );
 }

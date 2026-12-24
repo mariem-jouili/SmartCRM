@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Pencil, Plus, Search, Trash2, UserPlus } from "lucide-react";
 import DataTable from "../components/DataTable";
@@ -189,7 +189,7 @@ function Directory({ admin }) {
             </button>
         ) },
         { key: "company", label: "Company", render: c => c.company || "—" },
-        { key: "phone", label: "Phone", render: c => c.phone ? <a className="whitespace-nowrap hover:underline" href={"tel:" + c.phone}>{c.phone}</a> : "—" },
+        { key: "phone", label: "Phone", render: c => c.phone ? <a className="break-all hover:underline" href={"tel:" + c.phone}>{c.phone}</a> : "—" },
         { key: "salesAgents", label: "Sales agents", render: c => <Agents client={c} /> },
     ];
     if (admin) columns.push({
@@ -218,7 +218,7 @@ function Directory({ admin }) {
             </div>
             <div className="flex flex-wrap justify-between gap-3">
                 <label className="relative w-full max-w-md">
-                    <Search size={17} className="absolute left-3 top-2.5 text-gray-400" />
+                    <Search size={17} className="absolute left-3 top-3 text-gray-500" />
                     <input className={input + " pl-10"} type="search" aria-label="Search clients"
                            placeholder="Search by name, email, company or phone"
                            value={query} onChange={e => setQuery(e.target.value)} />
@@ -230,7 +230,7 @@ function Directory({ admin }) {
                     <option value="unassigned">Unassigned</option>
                 </select>}
             </div>
-            <DataTable columns={columns} data={visible}
+            <DataTable key={JSON.stringify([visible[0]?._id, query, filter])} columns={columns} data={visible}
                        emptyMessage={clients.length ? "No matching clients." : admin ? "Add your first client to get started." : "No clients assigned to you."} />
             {dialog && <ClientDialog {...dialog} onClose={() => setDialog(null)} onSaved={saved} />}
         </section>

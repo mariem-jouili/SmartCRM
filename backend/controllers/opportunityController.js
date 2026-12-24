@@ -174,7 +174,7 @@ const updateOpportunity = async (req, res) => {
             filter,
             { $set: updates },
             {
-                new: true,
+                returnDocument: "after",
                 runValidators: true
             }
         )

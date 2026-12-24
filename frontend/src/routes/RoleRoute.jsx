@@ -1,79 +1,34 @@
-
-import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { Link, Outlet } from "react-router-dom";
 import { ShieldAlert } from "lucide-react";
-import authService from "../services/authService";
 
 function RoleRoute({ allowedRoles }) {
-    const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(false);
-
-    useEffect(() => {
-        let active = true;
-
-        const fetchUser = async () => {
-            try {
-                const data = await authService.getMe();
-
-                if (active) {
-                    setUser(data.user ?? data);
-                }
-            } catch {
-                if (active) setError(true);
-            } finally {
-                if (active) setLoading(false);
-            }
-        };
-
-        fetchUser();
-
-        return () => {
-            active = false;
-        };
-    }, []);
-
-    if (loading) {
-        return (
-            <div className="flex min-h-screen items-center justify-center">
-                Checking permissions...
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="flex min-h-screen items-center justify-center">
-                Unable to verify permissions. Please refresh the page.
-            </div>
-        );
-    }
+    const user = useSelector(
+        (state) => state.auth.user
+    );
 
     if (!user || !allowedRoles.includes(user.role)) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-                <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-lg">
+            <div className="min-h-screen flex items-center justify-center bg-gray-100">
+                <div className="bg-white p-8 rounded-xl shadow-lg text-center">
 
-                    <ShieldAlert
-                        size={64}
-                        className="mx-auto mb-4 text-red-500"
-                    />
+                    <ShieldAlert className="w-16 h-16 text-red-500 mx-auto mb-4" />
 
-                    <h1 className="text-3xl font-bold text-slate-800">
+                    <h1 className="text-4xl font-bold text-gray-800 mb-2">
                         403
                     </h1>
 
-                    <h2 className="mt-2 text-xl font-semibold">
+                    <h2 className="text-xl font-semibold mb-2">
                         Access denied
                     </h2>
 
-                    <p className="mt-3 text-slate-500">
+                    <p className="text-gray-500 mb-6">
                         You do not have permission to access this page.
                     </p>
 
                     <Link
                         to="/dashboard"
-                        className="mt-6 inline-block rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700"
+                        className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
                     >
                         Back to Dashboard
                     </Link>

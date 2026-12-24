@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import tokenService from "./tokenService";
 
@@ -9,7 +8,14 @@ const api = axios.create({
     },
 });
 
-// Request Interceptor
+let onUnauthorized = null;
+
+// Configuration de la déconnexion automatique
+export const setUnauthorizedHandler = (handler) => {
+    onUnauthorized = handler;
+};
+
+// Intercepteur des requêtes
 api.interceptors.request.use(
     (config) => {
         const token = tokenService.getToken();
@@ -25,21 +31,22 @@ api.interceptors.request.use(
     }
 );
 
-// Response Interceptor
+// Intercepteur des réponses
 api.interceptors.response.use(
-    (response) => {
-        return response;
-    },
+    (response) => response,
+
     (error) => {
-        const isAuthRequest = ["/auth/login", "/auth/register"]
-            .includes(error.config?.url);
+        const isAuthRequest = [
+            "/auth/login",
+            "/auth/register",
+        ].includes(error.config?.url);
 
-        if (error.response?.status === 401 && !isAuthRequest) {
-            tokenService.removeToken();
-
-            if (window.location.pathname !== "/login") {
-                window.location.href = "/login";
-            }
+        if (
+            error.response?.status === 401 &&
+            !isAuthRequest &&
+            error.config?.headers?.Authorization === `Bearer ${tokenService.getToken()}`
+        ) {
+            onUnauthorized?.();
         }
 
         return Promise.reject(error);

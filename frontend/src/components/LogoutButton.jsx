@@ -1,13 +1,14 @@
-
 import { useNavigate } from "react-router-dom";
 import { LogOut } from "lucide-react";
-import tokenService from "../services/tokenService";
+import { useDispatch } from "react-redux";
+import { logout } from "../store/slices/authSlice";
 
 function LogoutButton() {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const handleLogout = () => {
-        tokenService.removeToken();
+        dispatch(logout());
         navigate("/login", { replace: true });
     };
 

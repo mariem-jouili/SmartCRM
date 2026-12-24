@@ -1,49 +1,33 @@
-
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { Users } from "lucide-react";
-import authService from "../services/authService";
-import tokenService from "../services/tokenService";
+import { useDispatch, useSelector } from "react-redux";
+import { loginUser, clearError } from "../store/slices/authSlice";
 
 function Login() {
-    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const { loading, error, isAuthenticated } = useSelector((state) => state.auth);
 
     const [formData, setFormData] = useState({
         email: "",
         password: "",
     });
 
-    const [error, setError] = useState("");
-    const [loading, setLoading] = useState(false);
+    if (isAuthenticated) return <Navigate to="/dashboard" replace />;
 
     const handleChange = (event) => {
         const { name, value } = event.target;
 
+        if (error) dispatch(clearError());
         setFormData((previous) => ({
             ...previous,
             [name]: value,
         }));
     };
 
-    const handleSubmit = async (event) => {
+    const handleSubmit = (event) => {
         event.preventDefault();
-        setError("");
-        setLoading(true);
-
-        try {
-            const data = await authService.login(formData);
-
-            tokenService.setToken(data.token);
-
-            navigate("/dashboard", { replace: true });
-        } catch (err) {
-            setError(
-                err.response?.data?.message ||
-                "Login failed. Please try again."
-            );
-        } finally {
-            setLoading(false);
-        }
+        dispatch(loginUser(formData));
     };
 
     return (

@@ -3,6 +3,11 @@ const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+const profileRoutes = require("./routes/profileRoutes");
+const clientRoutes = require("./routes/clientRoutes");
+const opportunityRoutes = require("./routes/opportunityRoutes");
+const interactionRoutes = require("./routes/interactionRoutes");
 // Models
 require("./models/User");
 require("./models/Profile");
@@ -17,6 +22,11 @@ app.use(cors());
 // API routes
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
+app.use("/api/profiles", profileRoutes);
+app.use("/api/clients", clientRoutes);
+app.use("/api/opportunities", opportunityRoutes);
+app.use("/api/interactions", interactionRoutes);
 
 // Test route
 app.get("/", (req, res) => {

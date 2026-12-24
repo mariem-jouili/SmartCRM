@@ -3,6 +3,13 @@ const cors = require("cors");
 require("dotenv").config();
 const connectDB = require("./config/db");
 
+// Models
+require("./models/User");
+require("./models/Profile");
+require("./models/Client");
+require("./models/Opportunity");
+require("./models/Interaction");
+
 const app = express();
 
 // Middlewares

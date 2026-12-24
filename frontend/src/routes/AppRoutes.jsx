@@ -1,6 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from "react-router-dom";
 
-import Home from '../pages/Home'
 import Login from '../pages/Login'
 import Register from '../pages/Register'
 import Dashboard from '../pages/Dashboard'
@@ -9,21 +8,29 @@ import Clients from '../pages/Clients'
 import Opportunities from '../pages/Opportunities'
 import Interactions from '../pages/Interactions'
 import Profile from '../pages/Profile'
-import NotFound from '../pages/NotFound'
-
+import ProtectedRoute from "./ProtectedRoute";
+import RoleRoute from "./RoleRoute";
 function AppRoutes() {
     return (
         <Routes>
-            <Route path="/" element={<Home />} />
+            {/* Public routes */}
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/users" element={<Users />} />
-            <Route path="/clients" element={<Clients />} />
-            <Route path="/opportunities" element={<Opportunities />} />
-            <Route path="/interactions" element={<Interactions />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="*" element={<NotFound />} />
+
+            {/* Protected routes */}
+            <Route element={<ProtectedRoute />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/clients" element={<Clients />} />
+                <Route path="/opportunities" element={<Opportunities />} />
+                <Route path="/interactions" element={<Interactions />} />
+                <Route path="/profile" element={<Profile />} />
+                <Route element={<RoleRoute allowedRoles={["admin"]} />}>
+                    <Route path="/users" element={<Users />} />
+                </Route>
+            </Route>
+
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
     )
 }

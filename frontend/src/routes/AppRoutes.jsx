@@ -10,6 +10,7 @@ import Interactions from '../pages/Interactions'
 import Profile from '../pages/Profile'
 import ProtectedRoute from "./ProtectedRoute";
 import RoleRoute from "./RoleRoute";
+import MainLayout from "../layouts/MainLayout";
 function AppRoutes() {
     return (
         <Routes>
@@ -19,6 +20,7 @@ function AppRoutes() {
 
             {/* Protected routes */}
             <Route element={<ProtectedRoute />}>
+                <Route element={<MainLayout />}>
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/clients" element={<Clients />} />
                 <Route path="/opportunities" element={<Opportunities />} />
@@ -27,11 +29,13 @@ function AppRoutes() {
                 <Route element={<RoleRoute allowedRoles={["admin"]} />}>
                     <Route path="/users" element={<Users />} />
                 </Route>
+                </Route>
             </Route>
 
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
+
     )
 }
 

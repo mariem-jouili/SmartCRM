@@ -1,5 +1,9 @@
 const mongoose = require("mongoose");
 const User = require("../models/User");
+const Profile = require("../models/Profile");
+const Client = require("../models/Client");
+const Opportunity = require("../models/Opportunity");
+const Interaction = require("../models/Interaction");
 
 // Get all users
 const getUsers = async (req, res) => {
